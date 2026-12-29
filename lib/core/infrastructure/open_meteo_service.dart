@@ -9,10 +9,12 @@ typedef HourlyWeather = ({
   List<double?> pressure,
 });
 
-/// Open-Meteo's free forecast API. It needs no key, allows browser calls and is
+/// Open-Meteo's free weather APIs. They need no key, allow browser calls and are
 /// for non-commercial use.
 final class OpenMeteoService {
   const OpenMeteoService(this._json);
+
+  static const _hourly = 'wind_speed_100m,wind_direction_100m,pressure_msl';
 
   final JsonClient _json;
 
@@ -28,10 +30,28 @@ final class OpenMeteoService {
   }) async {
     final rows = await _rows(
       host: 'api.open-meteo.com',
-      hourly: 'wind_speed_100m,wind_direction_100m,pressure_msl',
+      hourly: _hourly,
       places: places,
       from: from,
       to: to,
+    );
+    return rows.map(_weather).toList(growable: false);
+  }
+
+  /// The same for one UTC day in the past, from yesterday back to 1940.
+  Future<List<HourlyWeather>> fetchPastDay({
+    required List<LatLng> places,
+    required DateTime day,
+  }) async {
+    final rows = await _rows(
+      host: 'archive-api.open-meteo.com',
+      path: '/v1/archive',
+      // The newest model that has the day.
+      model: 'best_match',
+      hourly: _hourly,
+      places: places,
+      from: day,
+      to: day,
     );
     return rows.map(_weather).toList(growable: false);
   }
@@ -66,13 +86,15 @@ final class OpenMeteoService {
     required List<LatLng> places,
     required DateTime from,
     required DateTime to,
+    String path = '/v1/forecast',
+    String model = 'ecmwf_ifs',
   }) async {
     final body = await _json.get(
-      Uri.https(host, '/v1/forecast', {
+      Uri.https(host, path, {
         'latitude': places.map((place) => place.latitude).join(','),
         'longitude': places.map((place) => place.longitude).join(','),
         'hourly': hourly,
-        'models': 'ecmwf_ifs',
+        'models': model,
         'start_date': _date(from),
         'end_date': _date(to),
         'wind_speed_unit': 'ms',

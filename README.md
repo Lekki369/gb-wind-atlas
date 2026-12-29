@@ -2,8 +2,9 @@
 
 A live map of wind power in Great Britain and the weather behind it, with a
 seven-day replay, a wind forecast scored against the official one, what
-electricity costs when the wind blows, and what the current El Niño is doing to
-the weather. Built with Flutter for web, iOS and Android.
+electricity costs when the wind blows, every calm day since 2009, and what the
+current El Niño is doing to the weather. Built with Flutter for web, iOS and
+Android.
 
 **[Open the live site](https://lekki369.github.io/gb-wind-atlas/)**
 
@@ -21,9 +22,14 @@ electricity by [Hillol Sarker Jogesh](https://hillol.de/). These parts follow it
 - prices next to wind
 - the official wind forecast
 
-This project does not use StromAtlas's code, map or icons. It adds its own wind
+The calendar of calm days follows
+**[StromNetz Live](https://stromnetz-live.de/)**, a site about Germany's grid by
+Mikhail Solovev. Its limits for a calm day and a dark day are used here too.
+
+This project does not use either site's code, maps or icons. It adds its own wind
 forecast, scored against the official one, the wind and air pressure across the
-whole map, and what El Niño is doing to the weather.
+whole map, the weather behind each calm day, how calm past days would be with
+today's wind farms, and what El Niño is doing to the weather.
 
 ## Run it
 
@@ -54,15 +60,15 @@ Pages. GitHub's free plan only does this for a public repository.
 | --- | --- |
 | After a push to `main` | Tests and builds the app, then does what the daily run does |
 | Every hour | Publishes a new backup of the newest readings |
-| Every day at 14:20 UTC | Refreshes NOAA's data too, and fits a new wind model when a new week's one is due |
+| Every day at 14:20 UTC | Refreshes NOAA's data and the calm days too, and fits a new wind model when a new week's one is due |
 
 Hourly and daily runs reuse the tested build. If a source is down, its last good
 file stays, and if a run fails, the last site stays up.
 
 GitHub pauses scheduled jobs after 60 days without a change to the repository, and
 sends an email first. The site keeps working from the live sources, but its backup,
-NOAA's data and the wind model stop updating. To start them again, push a change or
-press Enable on the workflow's page.
+NOAA's data, the calm days and the wind model stop updating. To start them again,
+push a change or press Enable on the workflow's page.
 
 ### Phone builds
 
@@ -81,11 +87,12 @@ flutter build apk --dart-define=PUBLISHED_FILES=https://lekki369.github.io/gb-wi
 | `lib/features/grid_map` | The map: weather, wind farms, turbines, cables and planned output |
 | `lib/features/forecast` | Our wind forecast, the official one, and how close each was |
 | `lib/features/market` | The Prices page: price against wind, below-zero periods and daily averages |
+| `lib/features/calm_days` | The Calm days page: a calendar since 2009, and the weather map of each day |
 | `lib/features/replay` | The half hour on screen, and playing through the week |
 | `lib/features/climate` | El Niño strength, world impacts and the link to British wind |
 | `lib/features/about` | Where each number comes from, how to read it, and credits |
 | `tool` | Scripts that build the bundled data, the backup and the icons |
-| `research` | The wind forecast model, and the study behind the British wind comparison |
+| `research` | The wind forecast model, the record of calm days, and the study behind the British wind comparison |
 
 Opening the app, coming back to it or pressing refresh runs `OverviewNotifier`,
 which asks `GenerationRepository` for seven full UK days and today. It downloads
@@ -140,6 +147,36 @@ The model needs fitting again every week, because new wind farms keep starting u
 The publishing job does it. Run the script yourself after changing
 `wind_farms.json`.
 
+## Calm days
+
+On a calm day, wind makes less than 12% of the electricity supplied. On a dark day,
+solar makes less than 8%. Britain had 245 calm days in 2016 and 30 in 2026, up to 28
+December.
+
+To find out whether that is the weather or the wind farms, `research/calm_days.py`
+learns how much power wind farms make at each wind speed. Then it gives the wind
+farms of December 2026 the wind of every hour since 2009. In that weather, they
+would have had 28 to 68 calm days a year, with no fall over time. So the change
+comes from new wind farms, not from windier weather.
+
+| Test on 353 days of 2026 that the model had not seen | |
+| --- | --- |
+| Average error of a day's power | 511 MW, when the wind could have made 11,810 MW |
+| Calm days that it found | 27 of 28 |
+| Other days that it called calm | 3 |
+
+One change came after the first test on these days, as the script explains, so the
+numbers may flatter the model a little.
+
+Each day also has a Lamb weather type, such as high pressure or a south-westerly
+wind, worked out from the air pressure at midday. It is the same type as in the
+University of East Anglia's [list](https://crudata.uea.ac.uk/cru/data/lwt/) on 99% of
+the 2,191 days from 2009 to 2014.
+
+`tool/build_calm_days.py` adds the newest days, and the publishing job runs it every
+day. The record of past weather, ERA5, is about six days late. Until it is in, the
+newest days use a forecast model and can change a little.
+
 ## Data
 
 | File or source | Updated by |
@@ -149,6 +186,8 @@ The publishing job does it. Run the script yourself after changing
 | Weather from ECMWF's IFS model, through Open-Meteo | The app, at most every three hours |
 | Elexon official wind forecast and turned-down power | The Forecast page, at most every half hour |
 | Wind as it was forecast a day ahead, through Open-Meteo | The Forecast page, once or twice a day |
+| Weather map of a past day, through Open-Meteo | The Calm days page, once for each day that is opened |
+| `assets/calm_days.json` (NESO, ERA5 through Open-Meteo) | `python3 tool/build_calm_days.py`, or `python3 research/calm_days.py` to build all of it again |
 | `assets/wind_model.json` (Elexon, Open-Meteo) | `python3 research/wind_forecast.py` |
 | `assets/wind_farms.json` (government planning database, Elexon) | `python3 tool/build_wind_farms.py` |
 | `assets/turbines.json` (OpenStreetMap) | `python3 tool/build_turbines.py` |
@@ -160,9 +199,9 @@ The publishing job does it. Run the script yourself after changing
 | `fonts` (Roboto from Flutter, cut down to Latin characters) | `hb-subset`, from HarfBuzz |
 | Icons for web, iOS and Android | `tool/build_icons.sh`, from `web/icon.svg` |
 
-The publishing job runs the scripts for `climate.json` and `wind_model.json`. The app
-reads the published files first and falls back to the ones in `assets`, so commit new
-ones there now and then.
+The publishing job runs the scripts for `climate.json`, `calm_days.json` and
+`wind_model.json`. The app reads the published files first and falls back to the ones
+in `assets`, so commit new ones there now and then.
 
 Elexon writes a price of zero with no volume when too little was traded to set a
 price. The app treats that as a missing price, and a day with one shows no
@@ -170,9 +209,9 @@ average.
 
 Open-Meteo's free service is for non-commercial use and allows 10,000 calls a day.
 Every point in a request counts as one call. Opening the app without a saved copy
-uses 234, and opening the Forecast page uses 54 more. The first run of the
-forecast script uses about 1,800. Keep Open-Meteo's link wherever the weather is
-shown.
+uses 234, opening the Forecast page uses 54 more, and each day opened on the Calm
+days page uses 36. The first run of the forecast script uses about 1,800. Keep
+Open-Meteo's link wherever the weather is shown.
 
 Planned output is what an operator told the grid it would generate. It is not a
 measurement, so the app always calls it planned.

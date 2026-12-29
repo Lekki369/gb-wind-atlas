@@ -6,7 +6,8 @@ on:
   schedule:
     # Every hour: a copy of the newest readings, for when a source is down.
     - cron: '50 * * * *'
-    # Every day: NOAA's data too, and a new wind model when one is due.
+    # Every day: NOAA's data and the calm days too, and a new wind model when one
+    # is due.
     - cron: '20 14 * * *'
   workflow_dispatch:
 

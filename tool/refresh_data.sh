@@ -5,15 +5,15 @@
 #
 # It starts from the files that are live now, at the address LIVE, so a source
 # that is down keeps its last good file. The backup of the app's sources is
-# refreshed every time. With "all", NOAA's data is too, and the wind model is
-# fitted again when a new week's one is due.
+# refreshed every time. With "all", NOAA's data and the record of calm days are
+# too, and the wind model is fitted again when a new week's one is due.
 set -euo pipefail
 
 live=$1
 folder=$2
 mkdir -p "$folder"
 
-for name in climate wind_model; do
+for name in climate wind_model calm_days; do
   curl --fail --silent --location --retry 3 --output "$folder/$name.json" "$live/$name.json" ||
     rm -f "$folder/$name.json"
 done
@@ -35,6 +35,9 @@ fi
 if [[ "${3:-}" == all ]]; then
   python3 tool/build_climate.py "$folder/climate.json" ||
     echo "::warning::NOAA's data could not be refreshed."
+
+  python3 tool/build_calm_days.py "$folder/calm_days.json" ||
+    echo "::warning::The record of calm days could not be refreshed."
 
   # A week's model can be fitted from the Saturday before it.
   due=$(python3 -c 'from datetime import *

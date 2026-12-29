@@ -87,13 +87,15 @@ final class WeatherRepository {
   static int _pack(double? value, int scale) =>
       value == null ? _missing : (value * scale).round();
 
+  static final _points = GridShape.live.points;
+
   static List<LatLng> _places(List<WindFarm> farms) => [
-    ...WeatherGrid.points,
+    ..._points,
     for (final farm in farms) farm.position,
   ];
 
   WeatherHistory _history(_Table table, List<WindFarm> farms) {
-    final hourLength = (WeatherGrid.points.length + farms.length) * 3;
+    final hourLength = (_points.length + farms.length) * 3;
     return WeatherHistory(
       fetchedAt: table.fetchedAt,
       hours: {
@@ -119,7 +121,7 @@ final class WeatherRepository {
             from: from.toDouble(),
           ),
         };
-    final count = WeatherGrid.points.length;
+    final count = _points.length;
     final winds = [for (var i = 0; i < count; i++) ?wind(i)];
     final pressures = [
       for (var i = 0; i < count; i++)

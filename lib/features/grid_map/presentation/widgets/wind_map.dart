@@ -11,7 +11,9 @@ import '../../../../core/presentation/widgets/open_meteo_link.dart';
 import '../../../../core/presentation/widgets/source_link.dart';
 import '../../domain/models/wind_farm.dart';
 import '../providers/grid_map_providers.dart';
+import '../providers/weather_providers.dart';
 import 'cable_layer.dart';
+import 'land_layer.dart';
 import 'place_layer.dart';
 import 'pressure_layer.dart';
 import 'turbine_layer.dart';
@@ -156,38 +158,27 @@ class WindMap extends HookConsumerWidget {
                 RepaintBoundary(
                   child: Stack(
                     children: [
-                      if (land != null)
-                        PolygonLayer(
-                          polygons: [
-                            for (final outline in land.elsewhere)
-                              Polygon(
-                                points: outline,
-                                color: colors.land,
-                                borderColor: colors.sea,
-                                borderStrokeWidth: 1,
-                              ),
-                            for (final outline in land.greatBritain) ...[
-                              Polygon(
-                                points: outline,
-                                borderColor: colors.coast.withValues(
-                                  alpha: 0.18,
-                                ),
-                                borderStrokeWidth: 7,
-                              ),
-                              Polygon(
-                                points: outline,
-                                color: colors.greatBritain,
-                                borderColor: colors.coast,
-                                borderStrokeWidth: 1,
-                              ),
-                            ],
-                          ],
+                      if (land != null) LandLayer(land: land),
+                      if (weatherOn.value)
+                        Consumer(
+                          builder: (_, ref, _) =>
+                              PressureLayer(lines: ref.watch(isobarsProvider)),
                         ),
-                      if (weatherOn.value) const PressureLayer(),
                     ],
                   ),
                 ),
-                if (weatherOn.value) WindLayer(motion: moving ? motion : null),
+                if (weatherOn.value)
+                  Consumer(
+                    builder: (_, ref, _) => switch (ref.watch(
+                      selectedWeatherProvider.select((s) => s.hour?.grid),
+                    )) {
+                      null => const SizedBox.shrink(),
+                      final grid => WindLayer(
+                        grid: grid,
+                        motion: moving ? motion : null,
+                      ),
+                    },
+                  ),
                 const RepaintBoundary(child: PlaceLayer()),
                 CableLayer(motion: motion),
                 TurbineLayer(motion: motion),

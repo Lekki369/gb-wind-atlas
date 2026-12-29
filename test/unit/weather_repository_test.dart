@@ -22,7 +22,7 @@ import '../support/weather_samples.dart';
 
 void main() {
   final opened = DateTime.utc(2026, 12, 28, 17, 40);
-  final gridSize = WeatherGrid.points.length;
+  final gridSize = GridShape.live.points.length;
   late MemoryStore device;
   late DateTime now;
   late bool online;

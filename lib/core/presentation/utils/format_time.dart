@@ -23,6 +23,9 @@ String formatUkClock(DateTime instant) {
   return '${_two(time.hour)}:${_two(time.minute)}';
 }
 
+/// For example "Dec" for 12.
+String monthName(int month) => _months[month - 1];
+
 /// For example "28 Dec". [date] is a calendar date, or a time already in UK time.
 String formatDay(DateTime date) => '${date.day} ${_months[date.month - 1]}';
 

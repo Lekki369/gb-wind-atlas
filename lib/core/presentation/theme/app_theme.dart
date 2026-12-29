@@ -11,7 +11,9 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.mutedInk,
     required this.line,
     required this.quietMark,
+    required this.quietArea,
     required this.blue,
+    required this.paleBlue,
     required this.orange,
     required this.aqua,
     required this.magenta,
@@ -30,7 +32,11 @@ class AppColors extends ThemeExtension<AppColors> {
 
   /// Marks that give context to the highlighted one.
   final Color quietMark;
+  final Color quietArea;
   final Color blue;
+
+  /// Less of what [blue] stands for.
+  final Color paleBlue;
   final Color orange;
   final Color aqua;
   final Color magenta;
@@ -49,7 +55,9 @@ class AppColors extends ThemeExtension<AppColors> {
     mutedInk: Color(0xFF566673),
     line: Color(0xFFE1E7EB),
     quietMark: Color(0xFF98A5AF),
+    quietArea: Color(0xFFDCE3E8),
     blue: Color(0xFF257DE0),
+    paleBlue: Color(0xFF84B9F3),
     orange: Color(0xFFF47230),
     aqua: Color(0xFF00B894),
     magenta: Color(0xFFD63A7C),
@@ -67,7 +75,9 @@ class AppColors extends ThemeExtension<AppColors> {
     mutedInk: Color(0xFF9DADB8),
     line: Color(0xFF2A3640),
     quietMark: Color(0xFF6C7B87),
+    quietArea: Color(0xFF33414D),
     blue: Color(0xFF338CED),
+    paleBlue: Color(0xFF1757AC),
     orange: Color(0xFFE76624),
     aqua: Color(0xFF00A888),
     magenta: Color(0xFFE24D8B),
@@ -107,6 +117,7 @@ ThemeData buildAppTheme(Brightness brightness) {
     dividerColor: colors.line,
     extensions: [colors],
     navigationBarTheme: NavigationBarThemeData(backgroundColor: colors.surface),
+    popupMenuTheme: PopupMenuThemeData(color: colors.surface),
     textTheme: base.textTheme.copyWith(
       headlineMedium: base.textTheme.headlineMedium?.copyWith(
         fontWeight: FontWeight.w600,

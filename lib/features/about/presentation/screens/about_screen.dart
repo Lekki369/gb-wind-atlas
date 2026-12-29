@@ -6,8 +6,10 @@ import '../../../../core/presentation/layout/page_body.dart';
 import '../../../../core/presentation/theme/app_theme.dart';
 import '../../../../core/presentation/widgets/elexon_licence_link.dart';
 import '../../../../core/presentation/widgets/note.dart';
+import '../../../../core/presentation/widgets/note_columns.dart';
 import '../../../../core/presentation/widgets/open_meteo_link.dart';
 import '../../../../core/presentation/widgets/panel.dart';
+import '../../../../core/presentation/widgets/past_data_links.dart';
 import '../../../../core/presentation/widgets/source_link.dart';
 import '../../source_code.dart';
 import '../widgets/source_list.dart';
@@ -25,8 +27,11 @@ class AboutScreen extends StatelessWidget {
         subtitle: 'Each link opens the place where you can check it.',
         child: SourceList(),
       ),
-      Panel(title: 'How to read the numbers', child: _Notes(_readingNotes)),
-      Panel(title: 'How the site works', child: _Notes(_siteNotes)),
+      Panel(
+        title: 'How to read the numbers',
+        child: NoteColumns(_readingNotes),
+      ),
+      Panel(title: 'How the site works', child: NoteColumns(_siteNotes)),
       _Credits(),
     ],
   );
@@ -59,6 +64,12 @@ const _readingNotes = [
     'A model learned from past output how much power wind farms make at each '
         'wind speed. It turns the weather forecast into megawatts. The Forecast '
         'page shows how close it has been, next to the official forecast.',
+  ),
+  Note(
+    'Calm days',
+    'The Calm days page compares wind with everything supplied, imports '
+        'included, and adds an estimate for small wind farms. So its share is '
+        'not the same as the share of generation on the other pages.',
   ),
   Note(
     'El Niño and Britain',
@@ -106,8 +117,8 @@ class _Introduction extends StatelessWidget {
               'This site shows how much electricity the wind is making in Great '
               'Britain, half hour by half hour, and the weather behind it. You '
               'can play back the past week, see tomorrow’s forecast, compare '
-              'wind with prices, and follow what El Niño is doing around the '
-              'world.',
+              'wind with prices, find every calm day since 2009, and follow '
+              'what El Niño is doing around the world.',
               style: text.bodyLarge,
             ),
             Text(
@@ -128,48 +139,27 @@ class _Introduction extends StatelessWidget {
   }
 }
 
-/// Notes in two columns when there is room.
-class _Notes extends StatelessWidget {
-  const _Notes(this.notes);
-
-  final List<Note> notes;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      const gap = 48.0;
-      final width = constraints.maxWidth >= 760
-          ? (constraints.maxWidth - gap) / 2
-          : constraints.maxWidth;
-      return Wrap(
-        spacing: gap,
-        runSpacing: 20,
-        children: [
-          for (final note in notes) SizedBox(width: width, child: note),
-        ],
-      );
-    },
-  );
-}
-
 class _Credits extends ConsumerWidget {
   const _Credits();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final style = TextStyle(color: AppColors.of(context).mutedInk);
+    final now = ref.watch(clockProvider)();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 12,
       children: [
         Text(
           'The idea comes from StromAtlas, a map of Germany’s electricity by '
-          'Hillol Sarker Jogesh. This site does not use its code, map or icons.',
+          'Hillol Sarker Jogesh. The calendar of calm days follows StromNetz '
+          'Live, by Mikhail Solovev. This site does not use their code, maps or '
+          'icons.',
           style: style,
         ),
         Text(
-          '${elexonCredit(ref.watch(clockProvider)())} Contains public sector '
-          'information licensed under the Open Government Licence v3.0. Turbine '
+          '${elexonCredit(now)} $nesoCredit ${era5Credit(now)} Contains public '
+          'sector information licensed under the Open Government Licence v3.0. Turbine '
           'positions © OpenStreetMap contributors, under the Open Database '
           'License. Open-Meteo’s weather data is under CC BY 4.0. Past British '
           'winds were obtained from the NASA Langley Research Center’s '
@@ -185,7 +175,9 @@ class _Credits extends ConsumerWidget {
               label: 'StromAtlas',
               uri: Uri.https('hillol.de', '/stromatlas/'),
             ),
+            const StromNetzLiveLink(),
             const ElexonLicenceLink(),
+            const NesoLicenceLink(),
             SourceLink(
               label: 'Open Government Licence',
               uri: Uri.https(

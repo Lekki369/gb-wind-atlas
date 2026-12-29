@@ -7,6 +7,14 @@ String formatMegawatts(num megawatts) => megawatts
     .toString()
     .replaceAllMapped(RegExp(r'(?<=\d)(?=(\d{3})+$)'), (_) => ',');
 
+/// A part of a whole, from 0 to 1, for example "2.3%" or "45%".
+String formatPercent(double part) {
+  final percent = part * 100;
+  // Rounds first, so that 9.96% is written as 10% and not as 10.0%.
+  final small = double.parse(percent.toStringAsFixed(1)) < 10;
+  return '${percent.toStringAsFixed(small ? 1 : 0)}%';
+}
+
 /// Pounds and pence with a true minus sign, for example "£70.35" or "−£1.60".
 String formatPounds(double value) {
   final text = value.abs().toStringAsFixed(2);
@@ -23,4 +31,8 @@ String formatSigned(double value, {int decimals = 1}) {
 /// Metres per second and miles per hour, for example "14.2 m/s (32 mph)".
 String formatWindSpeed(double metresPerSecond) =>
     '${metresPerSecond.toStringAsFixed(1)} m/s '
-    '(${(metresPerSecond * 3600 / 1609.344).round()} mph)';
+    '(${formatMilesPerHour(metresPerSecond)})';
+
+/// For example "32 mph" for 14.2.
+String formatMilesPerHour(double metresPerSecond) =>
+    '${(metresPerSecond * 3600 / 1609.344).round()} mph';

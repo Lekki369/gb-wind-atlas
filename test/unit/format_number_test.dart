@@ -2,6 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gb_wind_atlas/core/presentation/utils/format_number.dart';
 
 void main() {
+  test('percentages keep a decimal only while they are small', () {
+    expect(formatPercent(0.0231), '2.3%');
+    expect(formatPercent(0.0994), '9.9%');
+    expect(formatPercent(0.0996), '10%');
+    expect(formatPercent(0.451), '45%');
+    expect(formatPercent(0), '0.0%');
+  });
+
   test('separates thousands', () {
     expect(formatMegawatts(0), '0');
     expect(formatMegawatts(999.6), '1,000');

@@ -73,6 +73,31 @@ class SourceList extends StatelessWidget {
         updated: 'Every three hours. The model learns again every week',
       ),
     ],
+    'Calm days': [
+      (
+        shows: 'Wind, solar and everything supplied, since 2009',
+        from: 'National Energy System Operator, historic generation mix',
+        uri: Uri.https(
+          'www.neso.energy',
+          '/data-portal/historic-generation-mix',
+        ),
+        updated: 'Every day',
+      ),
+      (
+        shows: 'Past wind and air pressure',
+        from: 'ERA5 weather record, through Open-Meteo',
+        uri: Uri.https('open-meteo.com', '/en/docs/historical-weather-api'),
+        updated: 'Every day, about six days late',
+      ),
+      (
+        shows: 'Past days with today’s wind farms',
+        from: 'This site’s own model, made from NESO, Elexon and ERA5 data',
+        uri: sourceCode == null
+            ? null
+            : Uri.parse('$sourceCode/blob/main/research/calm_days.py'),
+        updated: 'Every day',
+      ),
+    ],
     'Wind farms and map': [
       (
         shows: 'Capacity, turbines and opening year',

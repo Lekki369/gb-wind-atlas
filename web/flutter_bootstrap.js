@@ -21,7 +21,7 @@ if ('serviceWorker' in navigator) {
     active.postMessage([
       document.baseURI,
       ...performance.getEntriesByType('resource').map((entry) => entry.name),
-      ...['climate', 'el_nino_impacts', 'gb_map', 'turbines', 'uk_wind', 'wind_farms', 'wind_model', 'world_land'].map(
+      ...['calm_days', 'climate', 'el_nino_impacts', 'gb_map', 'turbines', 'uk_wind', 'wind_farms', 'wind_model', 'world_land'].map(
         (name) => new URL(`assets/assets/${name}.json`, document.baseURI).href,
       ),
     ]);

@@ -8,31 +8,15 @@ import 'models/weather_grid.dart';
 /// where it started.
 typedef Isobar = ({int pressure, List<LatLng> points});
 
-/// How many steps each side of a grid cell is divided into.
-const _detail = 4;
+/// How many steps each side of a grid cell is divided into. On every grid, a step
+/// is about 0.4° of latitude, which is short enough for lines to look curved.
+int _detailOf(GridShape shape) => (shape.latitudeStep / 0.4).round();
 
 /// Lines every [step] hPa, found by marching squares on a finer, smoothed copy
 /// of [grid].
 List<Isobar> drawIsobars(WeatherGrid grid, {int step = 4}) {
-  final fineRows = [
-    for (var row = 0; row < WeatherGrid.rows; row++)
-      _refine(
-        grid.pressures.sublist(
-          row * WeatherGrid.columns,
-          (row + 1) * WeatherGrid.columns,
-        ),
-      ),
-  ];
-  final fineColumns = [
-    for (var column = 0; column < fineRows.first.length; column++)
-      _refine([for (final row in fineRows) row[column]]),
-  ];
-  final columns = fineColumns.length;
-  final rows = fineColumns.first.length;
-  final values = [
-    for (var row = 0; row < rows; row++)
-      for (final column in fineColumns) column[row],
-  ];
+  final (:values, :rows, :columns) = _finePressures(grid);
+  final detail = _detailOf(grid.shape);
   final lowest = values.reduce(math.min);
   final highest = values.reduce(math.max);
 
@@ -47,17 +31,83 @@ List<Isobar> drawIsobars(WeatherGrid grid, {int step = 4}) {
           pressure: pressure,
           points: [
             for (final (row, column) in line)
-              WeatherGrid.positionOf(row / _detail, column / _detail),
+              grid.shape.positionOf(row / detail, column / detail),
           ],
         ),
   ];
+}
+
+/// The middle of a high or a low.
+typedef PressureCentre = ({bool high, int pressure, LatLng place});
+
+/// Every place inside [grid] whose pressure is the highest or the lowest for at
+/// least two points of the grid in each direction.
+List<PressureCentre> findCentres(WeatherGrid grid) {
+  final (:values, :rows, :columns) = _finePressures(grid);
+  final detail = _detailOf(grid.shape);
+  final reach = 2 * detail;
+  final centres = <PressureCentre>[];
+  for (var row = 1; row < rows - 1; row++) {
+    for (var column = 1; column < columns - 1; column++) {
+      final value = values[row * columns + column];
+      // Stops at the first value around it that fails.
+      bool every(bool Function(double other) test) {
+        final (north, east) = (
+          math.min(rows - 1, row + reach),
+          math.min(columns - 1, column + reach),
+        );
+        for (var r = math.max(0, row - reach); r <= north; r++) {
+          for (var c = math.max(0, column - reach); c <= east; c++) {
+            final itself = r == row && c == column;
+            if (!itself && !test(values[r * columns + c])) return false;
+          }
+        }
+        return true;
+      }
+
+      final high = every((other) => other < value);
+      if (!high && !every((other) => other > value)) continue;
+      centres.add((
+        high: high,
+        pressure: value.round(),
+        place: grid.shape.positionOf(row / detail, column / detail),
+      ));
+    }
+  }
+  return centres;
+}
+
+({List<double> values, int rows, int columns}) _finePressures(
+  WeatherGrid grid,
+) {
+  final GridShape(:rows, :columns) = grid.shape;
+  final detail = _detailOf(grid.shape);
+  final fineRows = [
+    for (var row = 0; row < rows; row++)
+      _refine(
+        grid.pressures.sublist(row * columns, (row + 1) * columns),
+        detail,
+      ),
+  ];
+  final fineColumns = [
+    for (var column = 0; column < fineRows.first.length; column++)
+      _refine([for (final row in fineRows) row[column]], detail),
+  ];
+  return (
+    values: [
+      for (var row = 0; row < fineColumns.first.length; row++)
+        for (final column in fineColumns) column[row],
+    ],
+    rows: fineColumns.first.length,
+    columns: fineColumns.length,
+  );
 }
 
 /// Fills in between [values] with a Catmull-Rom curve, then softens it a little.
 ///
 /// Without that, tiny differences where the pressure is nearly flat turn into
 /// spikes in the lines.
-List<double> _refine(List<double> values) {
+List<double> _refine(List<double> values, int detail) {
   // Past each end, the pressure keeps changing as it did up to it.
   final v = [
     2 * values.first - values[1],
@@ -66,7 +116,7 @@ List<double> _refine(List<double> values) {
   ];
   var fine = [
     for (var i = 1; i < values.length; i++)
-      for (var t = 0.0; t < 1; t += 1 / _detail)
+      for (final t in [for (var n = 0; n < detail; n++) n / detail])
         v[i] +
             t / 2 * (v[i + 1] - v[i - 1]) +
             t * t / 2 * (2 * v[i - 1] - 5 * v[i] + 4 * v[i + 1] - v[i + 2]) +

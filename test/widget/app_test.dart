@@ -7,6 +7,8 @@ import 'package:gb_wind_atlas/core/infrastructure/json_client.dart';
 import 'package:gb_wind_atlas/core/infrastructure/providers.dart';
 import 'package:gb_wind_atlas/core/infrastructure/published_files.dart';
 import 'package:gb_wind_atlas/core/presentation/widgets/source_link.dart';
+import 'package:gb_wind_atlas/features/calm_days/domain/models/calm_record.dart';
+import 'package:gb_wind_atlas/features/calm_days/presentation/providers/calm_days_providers.dart';
 import 'package:gb_wind_atlas/features/climate/presentation/providers/climate_providers.dart';
 import 'package:gb_wind_atlas/features/forecast/domain/models/wind_model.dart';
 import 'package:gb_wind_atlas/features/forecast/presentation/providers/forecast_providers.dart';
@@ -33,7 +35,12 @@ import '../support/generation_samples.dart';
 import '../support/weather_samples.dart';
 
 /// Large files load in an isolate, which the test clock cannot wait for.
-typedef Files = ({ElNinoPage elNino, Land land, List<WindFarm> farms});
+typedef Files = ({
+  CalmRecord calmDays,
+  ElNinoPage elNino,
+  Land land,
+  List<WindFarm> farms,
+});
 
 void main() {
   final latest = DateTime.utc(2026, 12, 28, 17);
@@ -59,6 +66,7 @@ void main() {
   setUpAll(() async {
     final container = ProviderContainer();
     files = (
+      calmDays: await container.read(calmRecordProvider.future),
       elNino: await container.read(elNinoPageProvider.future),
       land: await container.read(landProvider.future),
       farms: await container.read(windFarmsProvider.future),
@@ -108,6 +116,9 @@ void main() {
       return http.Response(file ?? '', file == null ? 404 : 200);
     }
     if (down.any('${request.url}'.contains)) return http.Response('', 503);
+    if (request.url.host == 'archive-api.open-meteo.com') {
+      return openMeteo(request);
+    }
     if (request.url.host == 'api.open-meteo.com') {
       return weatherOnline ? openMeteo(request) : http.Response('', 503);
     }
@@ -212,6 +223,7 @@ void main() {
               Uri.parse('https://example.com/data/'),
             ),
           ),
+          calmRecordProvider.overrideWith((_) => files.calmDays),
           elNinoPageProvider.overrideWith((_) => files.elNino),
           landProvider.overrideWith((_) => files.land),
           windFarmsProvider.overrideWith((_) => files.farms),
@@ -229,8 +241,10 @@ void main() {
     }
   }
 
+  /// On a phone, About is a button without a name.
   Future<void> openPage(WidgetTester tester, String name) async {
-    await tester.tap(find.text(name));
+    final label = find.text(name);
+    await tester.tap(label.evaluate().isEmpty ? find.byTooltip(name) : label);
     await tester.pumpAndSettle();
   }
 
@@ -831,7 +845,27 @@ void main() {
         'wmo.int',
         'power.larc.nasa.gov',
         'hillol.de',
+        'www.neso.energy',
+        'stromnetz-live.de',
       ]),
+    );
+  });
+
+  testWidgets('on a phone, About leads back to the page it came from', (
+    tester,
+  ) async {
+    await open(tester, size: const Size(390, 844));
+    await openPage(tester, 'Prices');
+    await openPage(tester, 'About');
+    expect(find.text('About GB Wind Atlas'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('About GB Wind Atlas'), findsNothing);
+    expect(find.text('£60.00 per MWh'), findsOneWidget);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      2,
     );
   });
 
@@ -845,7 +879,7 @@ void main() {
     testWidgets('every page fits a screen of $size', (tester) async {
       await open(tester, size: size);
       expect(tester.takeException(), isNull);
-      for (final page in ['Forecast', 'Prices', 'El Niño', 'About']) {
+      for (final page in ['Forecast', 'Prices', 'Calm days', 'El Niño']) {
         await openPage(tester, page);
         expect(tester.takeException(), isNull);
       }
@@ -853,6 +887,9 @@ void main() {
         find.byType(NavigationBar),
         size.width < 800 ? findsOneWidget : findsNothing,
       );
+      await openPage(tester, 'About');
+      expect(tester.takeException(), isNull);
+      expect(find.text('About GB Wind Atlas'), findsOneWidget);
     });
   }
 

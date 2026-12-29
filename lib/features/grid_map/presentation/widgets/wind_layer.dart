@@ -1,18 +1,18 @@
 import 'dart:math' as math;
 
 import 'package:flutter_map/flutter_map.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/presentation/theme/app_theme.dart';
 import '../../domain/models/weather_grid.dart';
 import '../../domain/models/wind.dart';
-import '../providers/weather_providers.dart';
 import 'draw_lines.dart';
 
 /// Arrows that move with the wind, longer where it is stronger.
-class WindLayer extends ConsumerWidget {
-  const WindLayer({required this.motion, super.key});
+class WindLayer extends StatelessWidget {
+  const WindLayer({required this.grid, this.motion, super.key});
+
+  final WeatherGrid grid;
 
   /// Null while motion is off.
   final Animation<double>? motion;
@@ -21,9 +21,7 @@ class WindLayer extends ConsumerWidget {
   static const _spacing = 56;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final grid = ref.watch(selectedWeatherProvider.select((s) => s.hour?.grid));
-    if (grid == null) return const SizedBox.shrink();
+  Widget build(BuildContext context) {
     final camera = MapCamera.of(context);
     return CustomPaint(
       size: camera.size,
@@ -38,34 +36,29 @@ class WindLayer extends ConsumerWidget {
   /// Places that stay put on the map while it is dragged. Every other row is
   /// moved along by half a step, and zooming in halves the steps.
   static List<WindArrow> _arrows(WeatherGrid grid, MapCamera camera) {
-    const corner = WeatherGrid.southWest;
+    final shape = grid.shape;
+    final corner = shape.southWest;
     final bounds = camera.visibleBounds;
-    final pixels =
-        WeatherGrid.longitudeStep * 256 * math.pow(2, camera.zoom) / 360;
+    final pixels = shape.longitudeStep * 256 * math.pow(2, camera.zoom) / 360;
     final halvings = (math.log(pixels / _spacing) / math.ln2).floor();
     final step = math.pow(2, -halvings).toDouble();
     final rowStep = step / 2;
     int row(double latitude) =>
-        ((latitude - corner.latitude) / WeatherGrid.latitudeStep / rowStep)
-            .round();
+        ((latitude - corner.latitude) / shape.latitudeStep / rowStep).round();
     int column(double longitude) =>
-        ((longitude - corner.longitude) / WeatherGrid.longitudeStep / step)
-            .round();
+        ((longitude - corner.longitude) / shape.longitudeStep / step).round();
     return [
       for (
         var r = math.max(0, row(bounds.south));
-        r <= math.min((WeatherGrid.rows - 1) / rowStep, row(bounds.north));
+        r <= math.min((shape.rows - 1) / rowStep, row(bounds.north));
         r++
       )
         for (
           var c = math.max(0, column(bounds.west) - 1);
-          c <= math.min((WeatherGrid.columns - 1) / step, column(bounds.east));
+          c <= math.min((shape.columns - 1) / step, column(bounds.east));
           c++
         )
-          if (WeatherGrid.positionOf(
-                r * rowStep,
-                (c + (r.isOdd ? 0.5 : 0)) * step,
-              )
+          if (shape.positionOf(r * rowStep, (c + (r.isOdd ? 0.5 : 0)) * step)
               case final place)
             if (grid.windAt(place) case final wind?)
               (

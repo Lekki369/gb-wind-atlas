@@ -1,18 +1,19 @@
 import 'dart:math' as math;
 
 import 'package:flutter_map/flutter_map.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/presentation/theme/app_theme.dart';
-import '../providers/weather_providers.dart';
+import '../../domain/isobars.dart';
 
 /// Lines of equal air pressure, labelled in hPa.
-class PressureLayer extends ConsumerWidget {
-  const PressureLayer({super.key});
+class PressureLayer extends StatelessWidget {
+  const PressureLayer({required this.lines, super.key});
+
+  final List<Isobar> lines;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final camera = MapCamera.of(context);
     return CustomPaint(
@@ -21,7 +22,7 @@ class PressureLayer extends ConsumerWidget {
         color: colors.mutedInk,
         background: colors.sea,
         lines: [
-          for (final (:pressure, :points) in ref.watch(isobarsProvider))
+          for (final (:pressure, :points) in lines)
             (
               pressure: pressure,
               points: points.map(camera.getOffsetFromOrigin).toList(),

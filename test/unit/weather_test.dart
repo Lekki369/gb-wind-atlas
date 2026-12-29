@@ -13,11 +13,11 @@ void main() {
     double Function(LatLng place)? pressure,
   }) => WeatherGrid(
     winds: [
-      for (final place in WeatherGrid.points)
+      for (final place in GridShape.live.points)
         wind?.call(place) ?? const Wind(speed: 10, from: 270),
     ],
     pressures: [
-      for (final place in WeatherGrid.points) pressure?.call(place) ?? 1013,
+      for (final place in GridShape.live.points) pressure?.call(place) ?? 1013,
     ],
   );
 
@@ -145,6 +145,32 @@ void main() {
 
     test('are not drawn when the pressure is the same everywhere', () {
       expect(drawIsobars(grid()), isEmpty);
+      expect(findCentres(grid()), isEmpty);
+    });
+  });
+
+  group('the middle of a high or a low', () {
+    double Function(LatLng) around(LatLng middle, double pressure, int sign) =>
+        (place) =>
+            pressure +
+            sign *
+                (math.pow(place.latitude - middle.latitude, 2) +
+                    math.pow((place.longitude - middle.longitude) / 1.7, 2)) /
+                4;
+
+    test('is found where it is', () {
+      const middle = LatLng(54, 0);
+      final [high] = findCentres(grid(pressure: around(middle, 1031, -1)));
+      expect((high.high, high.pressure), (true, 1031));
+      expect(high.place, middle);
+      final [low] = findCentres(grid(pressure: around(middle, 968, 1)));
+      expect((low.high, low.pressure), (false, 968));
+      expect(low.place, middle);
+    });
+
+    test('is not marked when it is off the map', () {
+      const north = LatLng(75, 0);
+      expect(findCentres(grid(pressure: around(north, 1040, -1))), isEmpty);
     });
   });
 
