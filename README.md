@@ -9,9 +9,21 @@ the weather. Built with Flutter for web, iOS and Android.
 
 ![The map on 28 December 2026: 16.9 GW of wind, 60% of the electricity generated.](web/preview.jpg)
 
-The idea comes from [StromAtlas](https://hillol.de/stromatlas/), a map of
-Germany's electricity by Hillol Sarker Jogesh. This project does not use its code,
-map or icons.
+## The original work
+
+GB Wind Atlas is modelled on **[StromAtlas](https://hillol.de/stromatlas/)**
+([its code](https://github.com/hjsarker/stromatlas)), a live map of Germany's
+electricity by [Hillol Sarker Jogesh](https://hillol.de/). These parts follow it:
+
+- live generation by source, next to demand
+- a map of the wind farms, with moving flows to other countries
+- a seven-day replay
+- prices next to wind
+- the official wind forecast
+
+This project does not use StromAtlas's code, map or icons. It adds its own wind
+forecast, scored against the official one, the wind and air pressure across the
+whole map, and what El Niño is doing to the weather.
 
 ## Run it
 
