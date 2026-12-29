@@ -1,0 +1,74 @@
+[
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T17:30:00Z",
+  "dataProvider": "APXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 36,
+  "price": 71.34,
+  "volume": 2526.85
+ },
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T17:30:00Z",
+  "dataProvider": "N2EXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 36,
+  "price": 0.0,
+  "volume": 0.0
+ },
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T17:00:00Z",
+  "dataProvider": "APXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 35,
+  "price": 72.28,
+  "volume": 2791.15
+ },
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T17:00:00Z",
+  "dataProvider": "N2EXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 35,
+  "price": 0.0,
+  "volume": 0.0
+ },
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T16:30:00Z",
+  "dataProvider": "APXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 34,
+  "price": 74.89,
+  "volume": 2829.4
+ },
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T16:30:00Z",
+  "dataProvider": "N2EXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 34,
+  "price": 0.0,
+  "volume": 0.0
+ },
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T16:00:00Z",
+  "dataProvider": "APXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 33,
+  "price": 68.6,
+  "volume": 2971.9
+ },
+ {
+  "dataset": "MID",
+  "startTime": "2026-12-28T16:00:00Z",
+  "dataProvider": "N2EXMIDP",
+  "settlementDate": "2026-12-28",
+  "settlementPeriod": 33,
+  "price": 0.0,
+  "volume": 0.0
+ }
+]

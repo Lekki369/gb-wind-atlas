@@ -1,0 +1,144 @@
+{
+  "reviewed": "2026-12-28",
+  "bulletin": {
+    "summary": "A strong to very strong El Niño is likely through January to March 2027, then weakening in spring.",
+    "source": "NOAA",
+    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+    "published": "2026-12-10",
+    "next": "2027-01-14"
+  },
+  "impacts": [
+    {
+      "place": "Ecuador",
+      "latitude": -1.5,
+      "longitude": -79,
+      "kind": "reported",
+      "effect": "wetter",
+      "summary": "Floods and landslides have killed more than 100 people since late August.",
+      "source": "UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169077",
+      "published": "2026-12-27"
+    },
+    {
+      "place": "Peru",
+      "latitude": -9.5,
+      "longitude": -75.5,
+      "kind": "reported",
+      "effect": "wetter",
+      "summary": "Heavy rain and heat are spreading dengue. The government declared a national health emergency on 13 December.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "Paraguay",
+      "latitude": -23.5,
+      "longitude": -58,
+      "kind": "reported",
+      "effect": "wetter",
+      "summary": "Rivers are rising after persistent rain. A state of emergency covers Asunción and five departments.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "East Africa",
+      "latitude": 1,
+      "longitude": 38,
+      "kind": "reported",
+      "effect": "wetter",
+      "summary": "Flooding caused loss of life in mid-December, from Somalia to Tanzania.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "Central America",
+      "latitude": 13.5,
+      "longitude": -88.5,
+      "kind": "reported",
+      "effect": "drier",
+      "summary": "Rain shortages are worsening in the Dry Corridor. Low water has restricted Panama Canal traffic.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "Philippines",
+      "latitude": 13,
+      "longitude": 122.5,
+      "kind": "reported",
+      "effect": "drier",
+      "summary": "About 109 cities and municipalities have declared a state of calamity.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "Tonga",
+      "latitude": -21,
+      "longitude": -175,
+      "kind": "reported",
+      "effect": "drier",
+      "summary": "A state of emergency followed a drought declaration in November.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "Southern Africa",
+      "latitude": -22,
+      "longitude": 25,
+      "kind": "forecast",
+      "effect": "drier",
+      "summary": "Less rain and more heat than normal could harm crops and water supplies.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "South-East Asia",
+      "latitude": -3,
+      "longitude": 112,
+      "kind": "forecast",
+      "effect": "drier",
+      "summary": "Dry, hot weather could worsen drought and water shortages, here and in the south-west Pacific.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "Northern South America",
+      "latitude": 3,
+      "longitude": -62,
+      "kind": "forecast",
+      "effect": "drier",
+      "summary": "Below-normal rain is more likely, including in the Amazon.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "South-eastern North America",
+      "latitude": 32,
+      "longitude": -84,
+      "kind": "forecast",
+      "effect": "wetter",
+      "summary": "Above-normal rain is forecast, extending to the northern Caribbean.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    },
+    {
+      "place": "Northern and central Europe",
+      "latitude": 53,
+      "longitude": 14,
+      "kind": "forecast",
+      "effect": "wetter",
+      "summary": "Above-normal rain is more likely.",
+      "source": "WMO",
+      "url": "https://public.wmo.int/media/news/exceptional-el-nino-nears-its-peak-impacts-will-persist-2027",
+      "published": "2026-12-22"
+    }
+  ]
+}

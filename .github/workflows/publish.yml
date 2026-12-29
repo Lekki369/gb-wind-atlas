@@ -1,0 +1,76 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every hour: a copy of the newest readings, for when a source is down.
+    - cron: '50 * * * *'
+    # Every day: NOAA's data too, and a new wind model when one is due.
+    - cron: '20 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One run at a time, so that two never publish over each other.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      FLUTTER_VERSION: 3.50.4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+        id: pages
+
+      # The app is tested and built once for each commit. Hourly runs reuse it.
+      - uses: actions/cache@v6
+        id: app
+        with:
+          path: |
+            build/web
+            build/backup
+          key: app-${{ github.sha }}
+      - name: Test and build the app
+        if: steps.app.outputs.cache-hit != 'true'
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" \
+            https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          flutter analyze
+          flutter test
+          flutter build web --release --base-href "$BASE_PATH/" \
+            --dart-define=SOURCE_CODE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          # Link previews need full addresses.
+          sed -i "s|https://example.com|$SITE|g" build/web/index.html
+          dart compile exe tool/build_backup.dart --output build/backup
+
+      # If this fails, nothing is published and the last site stays up.
+      - name: Add the newest data
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+          BACKUP_TOOL: build/backup
+          SCOPE: ${{ github.event.schedule != '50 * * * *' && 'all' || '' }}
+        run: |
+          cp -r build/web site
+          tool/refresh_data.sh "$SITE/data" site/data $SCOPE
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: deploy

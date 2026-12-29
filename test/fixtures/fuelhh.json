@@ -1,0 +1,544 @@
+{
+ "data": [
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "BIOMASS",
+   "generation": 705
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "CCGT",
+   "generation": 5600
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "COAL",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTELEC",
+   "generation": 992
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTEW",
+   "generation": -532
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTFR",
+   "generation": 1504
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTGRNL",
+   "generation": -514
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTIFA2",
+   "generation": 960
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTIRL",
+   "generation": -452
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTNED",
+   "generation": -874
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTNEM",
+   "generation": 6
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTNSL",
+   "generation": -136
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "INTVKL",
+   "generation": 1426
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "NPSHYD",
+   "generation": 803
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "NUCLEAR",
+   "generation": 4786
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "OCGT",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "OIL",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "OTHER",
+   "generation": 2507
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "PS",
+   "generation": 1392
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "fuelType": "WIND",
+   "generation": 16850
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "BIOMASS",
+   "generation": 690
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "CCGT",
+   "generation": 5007
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "COAL",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTELEC",
+   "generation": 832
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTEW",
+   "generation": -530
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTFR",
+   "generation": 1416
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTGRNL",
+   "generation": -514
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTIFA2",
+   "generation": 806
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTIRL",
+   "generation": -452
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTNED",
+   "generation": -740
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTNEM",
+   "generation": 346
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTNSL",
+   "generation": -550
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "INTVKL",
+   "generation": 1426
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "NPSHYD",
+   "generation": 809
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "NUCLEAR",
+   "generation": 4781
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "OCGT",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "OIL",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "OTHER",
+   "generation": 2354
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "PS",
+   "generation": 1496
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "fuelType": "WIND",
+   "generation": 17089
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "BIOMASS",
+   "generation": 654
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "CCGT",
+   "generation": 4370
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "COAL",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTELEC",
+   "generation": 830
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTEW",
+   "generation": -530
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTFR",
+   "generation": 1412
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTGRNL",
+   "generation": -514
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTIFA2",
+   "generation": 802
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTIRL",
+   "generation": -452
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTNED",
+   "generation": -738
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTNEM",
+   "generation": 352
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTNSL",
+   "generation": -636
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "INTVKL",
+   "generation": 1426
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "NPSHYD",
+   "generation": 831
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "NUCLEAR",
+   "generation": 4786
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "OCGT",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "OIL",
+   "generation": 0
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "OTHER",
+   "generation": 1715
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "PS",
+   "generation": 1352
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "fuelType": "WIND",
+   "generation": 17148
+  }
+ ]
+}

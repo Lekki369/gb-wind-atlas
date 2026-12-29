@@ -1,0 +1,782 @@
+{
+ "source": "REPD_Publication_Q3_2026.csv",
+ "farms": [
+  {
+   "id": "sofia",
+   "name": "Sofia",
+   "latitude": 54.984,
+   "longitude": 2.228,
+   "offshore": true,
+   "capacity": 1400,
+   "turbines": 100,
+   "opened": null,
+   "units": [
+    "T_SOFOW-11",
+    "T_SOFOW-12",
+    "T_SOFOW-21",
+    "T_SOFOW-22"
+   ]
+  },
+  {
+   "id": "hornsea-2",
+   "name": "Hornsea 2",
+   "latitude": 53.922,
+   "longitude": 1.69,
+   "offshore": true,
+   "capacity": 1320,
+   "turbines": 165,
+   "opened": 2022,
+   "units": [
+    "T_HOWBO-1",
+    "T_HOWBO-2",
+    "T_HOWBO-3"
+   ]
+  },
+  {
+   "id": "hornsea-1",
+   "name": "Hornsea 1",
+   "latitude": 53.886,
+   "longitude": 1.919,
+   "offshore": true,
+   "capacity": 1218,
+   "turbines": 174,
+   "opened": 2019,
+   "units": [
+    "T_HOWAO-1",
+    "T_HOWAO-2",
+    "T_HOWAO-3"
+   ]
+  },
+  {
+   "id": "dogger-bank-a",
+   "name": "Dogger Bank A",
+   "latitude": 54.749,
+   "longitude": 1.93,
+   "offshore": true,
+   "capacity": 1200,
+   "turbines": 95,
+   "opened": null,
+   "units": [
+    "T_DBAWO-1",
+    "T_DBAWO-2",
+    "T_DBAWO-3",
+    "T_DBAWO-4",
+    "T_DBAWO-5"
+   ]
+  },
+  {
+   "id": "dogger-bank-b",
+   "name": "Dogger Bank B",
+   "latitude": 54.981,
+   "longitude": 1.668,
+   "offshore": true,
+   "capacity": 1200,
+   "turbines": 95,
+   "opened": null,
+   "units": [
+    "T_DBBWO-1",
+    "T_DBBWO-2",
+    "T_DBBWO-3",
+    "T_DBBWO-4",
+    "T_DBBWO-5"
+   ]
+  },
+  {
+   "id": "inch-cape",
+   "name": "Inch Cape",
+   "latitude": 56.508,
+   "longitude": -2.167,
+   "offshore": true,
+   "capacity": 1080,
+   "turbines": 72,
+   "opened": null,
+   "units": [
+    "T_INCWO-1",
+    "T_INCWO-2",
+    "T_INCWO-3",
+    "T_INCWO-4"
+   ]
+  },
+  {
+   "id": "seagreen",
+   "name": "Seagreen",
+   "latitude": 56.593,
+   "longitude": -1.74,
+   "offshore": true,
+   "capacity": 1075,
+   "turbines": 114,
+   "opened": 2023,
+   "units": [
+    "T_SGRWO-1",
+    "T_SGRWO-2",
+    "T_SGRWO-3",
+    "T_SGRWO-4",
+    "T_SGRWO-5",
+    "T_SGRWO-6"
+   ]
+  },
+  {
+   "id": "moray-east",
+   "name": "Moray East",
+   "latitude": 58.195,
+   "longitude": -2.73,
+   "offshore": true,
+   "capacity": 950,
+   "turbines": 100,
+   "opened": 2022,
+   "units": [
+    "T_MOWEO-1",
+    "T_MOWEO-2",
+    "T_MOWEO-3"
+   ]
+  },
+  {
+   "id": "moray-west",
+   "name": "Moray West",
+   "latitude": 58.107,
+   "longitude": -3.025,
+   "offshore": true,
+   "capacity": 882,
+   "turbines": 60,
+   "opened": 2025,
+   "units": [
+    "T_MOWWO-1",
+    "T_MOWWO-2",
+    "T_MOWWO-3",
+    "T_MOWWO-4"
+   ]
+  },
+  {
+   "id": "triton-knoll",
+   "name": "Triton Knoll",
+   "latitude": 53.474,
+   "longitude": 0.843,
+   "offshore": true,
+   "capacity": 857,
+   "turbines": 90,
+   "opened": 2022,
+   "units": [
+    "T_TKNEW-1",
+    "T_TKNWW-1"
+   ]
+  },
+  {
+   "id": "east-anglia-one",
+   "name": "East Anglia ONE",
+   "latitude": 52.239,
+   "longitude": 2.497,
+   "offshore": true,
+   "capacity": 714,
+   "turbines": 102,
+   "opened": 2020,
+   "units": [
+    "T_EAAO-1",
+    "T_EAAO-2"
+   ]
+  },
+  {
+   "id": "walney-extension",
+   "name": "Walney Extension",
+   "latitude": 54.095,
+   "longitude": -3.75,
+   "offshore": true,
+   "capacity": 659,
+   "turbines": 87,
+   "opened": 2018,
+   "units": [
+    "T_WLNYO-3",
+    "T_WLNYO-4"
+   ]
+  },
+  {
+   "id": "london-array",
+   "name": "London Array",
+   "latitude": 51.637,
+   "longitude": 1.494,
+   "offshore": true,
+   "capacity": 630,
+   "turbines": 175,
+   "opened": 2013,
+   "units": [
+    "T_LARYW-1",
+    "T_LARYW-2",
+    "T_LARYW-3",
+    "T_LARYW-4"
+   ]
+  },
+  {
+   "id": "beatrice",
+   "name": "Beatrice",
+   "latitude": 58.247,
+   "longitude": -2.882,
+   "offshore": true,
+   "capacity": 588,
+   "turbines": 84,
+   "opened": 2019,
+   "units": [
+    "T_BEATO-1",
+    "T_BEATO-2",
+    "T_BEATO-3",
+    "T_BEATO-4"
+   ]
+  },
+  {
+   "id": "gwynt-y-mor",
+   "name": "Gwynt y Môr",
+   "latitude": 53.454,
+   "longitude": -3.59,
+   "offshore": true,
+   "capacity": 576,
+   "turbines": 160,
+   "opened": 2015,
+   "units": [
+    "T_GYMR-15",
+    "T_GYMR-17",
+    "T_GYMR-26",
+    "T_GYMR-28"
+   ]
+  },
+  {
+   "id": "race-bank",
+   "name": "Race Bank",
+   "latitude": 53.278,
+   "longitude": 0.851,
+   "offshore": true,
+   "capacity": 573,
+   "turbines": 91,
+   "opened": 2017,
+   "units": [
+    "T_RCBKO-1",
+    "T_RCBKO-2"
+   ]
+  },
+  {
+   "id": "whitelee",
+   "name": "Whitelee",
+   "latitude": 55.675,
+   "longitude": -4.284,
+   "offshore": false,
+   "capacity": 539,
+   "turbines": 212,
+   "opened": 2007,
+   "units": [
+    "T_WHILW-1",
+    "T_WHILW-2"
+   ]
+  },
+  {
+   "id": "clyde",
+   "name": "Clyde",
+   "latitude": 55.473,
+   "longitude": -3.555,
+   "offshore": false,
+   "capacity": 523,
+   "turbines": 206,
+   "opened": 2012,
+   "units": [
+    "T_CLDCW-1",
+    "T_CLDNW-1",
+    "T_CLDSW-1"
+   ]
+  },
+  {
+   "id": "greater-gabbard",
+   "name": "Greater Gabbard",
+   "latitude": 51.856,
+   "longitude": 1.922,
+   "offshore": true,
+   "capacity": 504,
+   "turbines": 140,
+   "opened": 2012,
+   "units": [
+    "T_GRGBW-1",
+    "T_GRGBW-2",
+    "T_GRGBW-3"
+   ]
+  },
+  {
+   "id": "neart-na-gaoithe",
+   "name": "Neart na Gaoithe",
+   "latitude": 56.275,
+   "longitude": -2.246,
+   "offshore": true,
+   "capacity": 450,
+   "turbines": 54,
+   "opened": 2025,
+   "units": [
+    "T_NNGAO-1",
+    "T_NNGAO-2"
+   ]
+  },
+  {
+   "id": "viking",
+   "name": "Viking",
+   "latitude": 60.315,
+   "longitude": -1.219,
+   "offshore": false,
+   "capacity": 443,
+   "turbines": 103,
+   "opened": 2024,
+   "units": [
+    "T_VKNGW-1",
+    "T_VKNGW-2",
+    "T_VKNGW-3",
+    "T_VKNGW-4"
+   ]
+  },
+  {
+   "id": "dudgeon",
+   "name": "Dudgeon",
+   "latitude": 53.263,
+   "longitude": 1.382,
+   "offshore": true,
+   "capacity": 402,
+   "turbines": 67,
+   "opened": 2017,
+   "units": [
+    "T_DDGNO-1",
+    "T_DDGNO-2",
+    "T_DDGNO-3",
+    "T_DDGNO-4"
+   ]
+  },
+  {
+   "id": "rampion",
+   "name": "Rampion",
+   "latitude": 50.665,
+   "longitude": -0.274,
+   "offshore": true,
+   "capacity": 400,
+   "turbines": 116,
+   "opened": 2017,
+   "units": [
+    "T_RMPNO-1",
+    "T_RMPNO-2"
+   ]
+  },
+  {
+   "id": "west-of-duddon-sands",
+   "name": "West of Duddon Sands",
+   "latitude": 53.987,
+   "longitude": -3.469,
+   "offshore": true,
+   "capacity": 389,
+   "turbines": 108,
+   "opened": 2014,
+   "units": [
+    "T_WDNSO-1",
+    "T_WDNSO-2"
+   ]
+  },
+  {
+   "id": "walney-1-2",
+   "name": "Walney 1 and 2",
+   "latitude": 54.063,
+   "longitude": -3.553,
+   "offshore": true,
+   "capacity": 367,
+   "turbines": 102,
+   "opened": 2011,
+   "units": [
+    "T_WLNYW-1",
+    "T_WLNYO-2"
+   ]
+  },
+  {
+   "id": "galloper",
+   "name": "Galloper",
+   "latitude": 51.862,
+   "longitude": 2.023,
+   "offshore": true,
+   "capacity": 353,
+   "turbines": 56,
+   "opened": 2018,
+   "units": [
+    "T_GANW-11",
+    "T_GANW-13",
+    "T_GANW-22",
+    "T_GANW-24"
+   ]
+  },
+  {
+   "id": "sheringham-shoal",
+   "name": "Sheringham Shoal",
+   "latitude": 53.136,
+   "longitude": 1.147,
+   "offshore": true,
+   "capacity": 317,
+   "turbines": 88,
+   "opened": 2012,
+   "units": [
+    "T_SHRSW-1",
+    "T_SHRSW-2"
+   ]
+  },
+  {
+   "id": "sanquhar-2",
+   "name": "Sanquhar II",
+   "latitude": 55.308,
+   "longitude": -4.072,
+   "offshore": false,
+   "capacity": 308,
+   "turbines": 44,
+   "opened": null,
+   "units": [
+    "T_SANQW-2",
+    "T_SANQW-3"
+   ]
+  },
+  {
+   "id": "thanet",
+   "name": "Thanet",
+   "latitude": 51.431,
+   "longitude": 1.629,
+   "offshore": true,
+   "capacity": 300,
+   "turbines": 100,
+   "opened": 2010,
+   "units": [
+    "T_THNTO-1",
+    "T_THNTO-2"
+   ]
+  },
+  {
+   "id": "lincs",
+   "name": "Lincs",
+   "latitude": 53.187,
+   "longitude": 0.484,
+   "offshore": true,
+   "capacity": 270,
+   "turbines": 75,
+   "opened": 2013,
+   "units": [
+    "T_LNCSW-1",
+    "T_LNCSW-2"
+   ]
+  },
+  {
+   "id": "burbo-bank-extension",
+   "name": "Burbo Bank Extension",
+   "latitude": 53.483,
+   "longitude": -3.278,
+   "offshore": true,
+   "capacity": 258,
+   "turbines": 32,
+   "opened": 2017,
+   "units": [
+    "T_BRBEO-1"
+   ]
+  },
+  {
+   "id": "south-kyle",
+   "name": "South Kyle",
+   "latitude": 55.315,
+   "longitude": -4.29,
+   "offshore": false,
+   "capacity": 240,
+   "turbines": 50,
+   "opened": 2023,
+   "units": [
+    "T_SOKYW-1"
+   ]
+  },
+  {
+   "id": "kilgallioch",
+   "name": "Kilgallioch",
+   "latitude": 55.0,
+   "longitude": -4.795,
+   "offshore": false,
+   "capacity": 239,
+   "turbines": 96,
+   "opened": 2017,
+   "units": [
+    "T_KLGLW-1"
+   ]
+  },
+  {
+   "id": "pen-y-cymoedd",
+   "name": "Pen y Cymoedd",
+   "latitude": 51.7,
+   "longitude": -3.6,
+   "offshore": false,
+   "capacity": 228,
+   "turbines": 76,
+   "opened": 2017,
+   "units": [
+    "T_PNYCW-1"
+   ]
+  },
+  {
+   "id": "stronelairg",
+   "name": "Stronelairg",
+   "latitude": 57.101,
+   "longitude": -4.475,
+   "offshore": false,
+   "capacity": 228,
+   "turbines": 66,
+   "opened": 2018,
+   "units": [
+    "T_STLGW-1",
+    "T_STLGW-2",
+    "T_STLGW-3"
+   ]
+  },
+  {
+   "id": "humber-gateway",
+   "name": "Humber Gateway",
+   "latitude": 53.638,
+   "longitude": 0.291,
+   "offshore": true,
+   "capacity": 219,
+   "turbines": 73,
+   "opened": 2015,
+   "units": [
+    "T_HMGTO-1",
+    "T_HMGTO-2"
+   ]
+  },
+  {
+   "id": "westermost-rough",
+   "name": "Westermost Rough",
+   "latitude": 53.806,
+   "longitude": 0.15,
+   "offshore": true,
+   "capacity": 210,
+   "turbines": 35,
+   "opened": 2015,
+   "units": [
+    "T_WTMSO-1"
+   ]
+  },
+  {
+   "id": "north-kyle",
+   "name": "North Kyle",
+   "latitude": 55.36,
+   "longitude": -4.345,
+   "offshore": false,
+   "capacity": 206,
+   "turbines": 49,
+   "opened": null,
+   "units": [
+    "T_NOKYW-1",
+    "T_NOKYW-2"
+   ]
+  },
+  {
+   "id": "black-law",
+   "name": "Black Law",
+   "latitude": 55.765,
+   "longitude": -3.755,
+   "offshore": false,
+   "capacity": 187,
+   "turbines": 88,
+   "opened": 2004,
+   "units": [
+    "T_BLLA-1",
+    "T_BLLA-2"
+   ]
+  },
+  {
+   "id": "dorenell",
+   "name": "Dorenell",
+   "latitude": 57.345,
+   "longitude": -3.132,
+   "offshore": false,
+   "capacity": 177,
+   "turbines": 59,
+   "opened": 2018,
+   "units": [
+    "T_DOREW-1",
+    "T_DOREW-2"
+   ]
+  },
+  {
+   "id": "robin-rigg",
+   "name": "Robin Rigg",
+   "latitude": 54.756,
+   "longitude": -3.714,
+   "offshore": true,
+   "capacity": 174,
+   "turbines": 58,
+   "opened": 2009,
+   "units": [
+    "T_RREW-1",
+    "T_RRWW-1"
+   ]
+  },
+  {
+   "id": "gunfleet-sands",
+   "name": "Gunfleet Sands",
+   "latitude": 51.73,
+   "longitude": 1.232,
+   "offshore": true,
+   "capacity": 173,
+   "turbines": 48,
+   "opened": 2009,
+   "units": [
+    "T_GNFSW-1",
+    "T_GNFSW-2"
+   ]
+  },
+  {
+   "id": "griffin",
+   "name": "Griffin",
+   "latitude": 56.578,
+   "longitude": -3.732,
+   "offshore": false,
+   "capacity": 156,
+   "turbines": 52,
+   "opened": 2012,
+   "units": [
+    "T_GRIFW-1",
+    "T_GRIFW-2"
+   ]
+  },
+  {
+   "id": "kype-muir",
+   "name": "Kype Muir",
+   "latitude": 55.625,
+   "longitude": -4.033,
+   "offshore": false,
+   "capacity": 156,
+   "turbines": 41,
+   "opened": 2019,
+   "units": [
+    "T_KPMRW-1",
+    "T_KYPEW-1"
+   ]
+  },
+  {
+   "id": "ormonde",
+   "name": "Ormonde",
+   "latitude": 54.088,
+   "longitude": -3.437,
+   "offshore": true,
+   "capacity": 150,
+   "turbines": 30,
+   "opened": 2012,
+   "units": [
+    "T_OMNDW-1"
+   ]
+  },
+  {
+   "id": "fallago-rig",
+   "name": "Fallago Rig",
+   "latitude": 55.829,
+   "longitude": -2.67,
+   "offshore": false,
+   "capacity": 144,
+   "turbines": 48,
+   "opened": 2013,
+   "units": [
+    "T_FALGW-1"
+   ]
+  },
+  {
+   "id": "aikengall",
+   "name": "Aikengall II",
+   "latitude": 55.905,
+   "longitude": -2.472,
+   "offshore": false,
+   "capacity": 142,
+   "turbines": 38,
+   "opened": 2017,
+   "units": [
+    "T_AKGLW-2",
+    "T_AKGLW-3"
+   ]
+  },
+  {
+   "id": "crystal-rig",
+   "name": "Crystal Rig II",
+   "latitude": 55.899,
+   "longitude": -2.529,
+   "offshore": false,
+   "capacity": 138,
+   "turbines": 60,
+   "opened": 2010,
+   "units": [
+    "T_CRYRW-2"
+   ]
+  },
+  {
+   "id": "harestanes",
+   "name": "Harestanes",
+   "latitude": 55.245,
+   "longitude": -3.565,
+   "offshore": false,
+   "capacity": 136,
+   "turbines": 68,
+   "opened": 2014,
+   "units": [
+    "T_HRSTW-1"
+   ]
+  },
+  {
+   "id": "cumberhead-west",
+   "name": "Cumberhead West",
+   "latitude": 55.59,
+   "longitude": -3.905,
+   "offshore": false,
+   "capacity": 126,
+   "turbines": 21,
+   "opened": null,
+   "units": [
+    "T_CUMHW-2"
+   ]
+  },
+  {
+   "id": "arecleoch",
+   "name": "Arecleoch",
+   "latitude": 55.054,
+   "longitude": -4.84,
+   "offshore": false,
+   "capacity": 120,
+   "turbines": 60,
+   "opened": 2011,
+   "units": [
+    "T_ARCHW-1"
+   ]
+  },
+  {
+   "id": "hadyard-hill",
+   "name": "Hadyard Hill",
+   "latitude": 55.25,
+   "longitude": -4.735,
+   "offshore": false,
+   "capacity": 120,
+   "turbines": 52,
+   "opened": 2006,
+   "units": [
+    "T_HADHW-1"
+   ]
+  },
+  {
+   "id": "gordonbush",
+   "name": "Gordonbush",
+   "latitude": 58.09,
+   "longitude": -3.955,
+   "offshore": false,
+   "capacity": 117,
+   "turbines": 46,
+   "opened": 2012,
+   "units": [
+    "T_GORDW-1",
+    "T_GORDW-2"
+   ]
+  },
+  {
+   "id": "bhlaraidh",
+   "name": "Bhlaraidh",
+   "latitude": 57.246,
+   "longitude": -4.716,
+   "offshore": false,
+   "capacity": 110,
+   "turbines": 32,
+   "opened": 2017,
+   "units": [
+    "T_BHLAW-1"
+   ]
+  }
+ ]
+}

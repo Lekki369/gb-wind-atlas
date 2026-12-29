@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <path id="blade" d="M-9 0C-30-28-24-72-5-186Q0-194 5-186C12-120 14-60 9 0Z"/>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#257DE0"/>
+  <g id="turbine" transform="translate(256 214) scale(1)" fill="#FFFFFF">
+    <path d="M-10 22H10L19 236H-19Z"/>
+    <use xlink:href="#blade" transform="rotate(22)"/>
+    <use xlink:href="#blade" transform="rotate(142)"/>
+    <use xlink:href="#blade" transform="rotate(262)"/>
+    <circle r="20" stroke="#257DE0" stroke-width="7"/>
+  </g>
+</svg>

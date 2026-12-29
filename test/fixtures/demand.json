@@ -1,0 +1,28 @@
+{
+ "data": [
+  {
+   "publishTime": "2026-12-28T16:30:00Z",
+   "startTime": "2026-12-28T16:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 33,
+   "initialDemandOutturn": 32047,
+   "initialTransmissionSystemDemandOutturn": 35520
+  },
+  {
+   "publishTime": "2026-12-28T17:00:00Z",
+   "startTime": "2026-12-28T16:30:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 34,
+   "initialDemandOutturn": 33543,
+   "initialTransmissionSystemDemandOutturn": 36930
+  },
+  {
+   "publishTime": "2026-12-28T17:30:00Z",
+   "startTime": "2026-12-28T17:00:00Z",
+   "settlementDate": "2026-12-28",
+   "settlementPeriod": 35,
+   "initialDemandOutturn": 34180,
+   "initialTransmissionSystemDemandOutturn": 37289
+  }
+ ]
+}
