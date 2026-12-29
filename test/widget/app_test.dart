@@ -859,6 +859,11 @@ void main() {
   // These load the real font, which stays loaded, so they come last. The test
   // font is much wider.
   for (final size in const [
+    Size(320, 800),
+    Size(360, 780),
+    Size(360, 800),
+    Size(375, 812),
+    Size(390, 800),
     Size(390, 844),
     Size(412, 915),
     Size(430, 932),
@@ -895,6 +900,7 @@ void main() {
       };
       for (final MapEntry(key: country, value: area) in labels.entries) {
         expect(area.overlaps(buttons), isFalse, reason: country);
+        expect(area.left >= 0 && area.right <= size.width, isTrue);
         for (final other in labels.keys.where((name) => name != country)) {
           expect(
             area.overlaps(labels[other]!),

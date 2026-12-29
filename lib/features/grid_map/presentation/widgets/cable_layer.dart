@@ -18,17 +18,17 @@ class CableLayer extends ConsumerWidget {
   final Animation<double> motion;
 
   /// The labels cover each other when the map is any smaller.
-  static const _labelZoom = 4.5;
+  static const _labelZoom = 4.57;
 
   /// Clear places for each label, beside its cables.
   static const _labels = {
     'Norway': LatLng(58.0, 3.1),
     'Denmark': LatLng(53.75, 4.6),
-    'Netherlands': LatLng(52.25, 4.9),
-    'Belgium': LatLng(51.1, 4.6),
+    'Netherlands': LatLng(52.5, 4.9),
+    'Belgium': LatLng(51.2, 4.6),
     'France': LatLng(49.9, 2),
     'Ireland': LatLng(52.85, -6.4),
-    'Northern Ireland': LatLng(54.75, -6.9),
+    'Northern Ireland': LatLng(54.75, -7.4),
   };
 
   @override

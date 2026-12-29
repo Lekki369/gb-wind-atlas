@@ -283,8 +283,9 @@ class _MapControls extends StatelessWidget {
       child: IconButtonTheme(
         data: IconButtonThemeData(
           style: IconButton.styleFrom(
-            // Keeps the last button on the map when a phone is held sideways.
-            tapTargetSize: MediaQuery.sizeOf(context).height < 500
+            // Keeps the buttons clear of the cable labels on a phone, and on the
+            // map when it is held sideways.
+            tapTargetSize: MediaQuery.sizeOf(context).shortestSide < 500
                 ? MaterialTapTargetSize.shrinkWrap
                 : null,
           ),
