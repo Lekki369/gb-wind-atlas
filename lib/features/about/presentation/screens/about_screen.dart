@@ -83,8 +83,8 @@ const _siteNotes = [
     'When a source is down',
     'The site shows the newest copy that it has, with its time, and says “Could '
         'not update”. The copy is from your last visit or from a backup that is '
-        'made every hour. Planned output has no backup. A number that a source '
-        'did not report shows as missing, never as zero.',
+        'made a few times a day. Planned output has no backup. A number that a '
+        'source did not report shows as missing, never as zero.',
   ),
   Note(
     'Your privacy',

@@ -5,12 +5,18 @@
 #
 # It starts from the files that are live now, at the address LIVE, so a source
 # that is down keeps its last good file. The backup of the app's sources is
-# refreshed every time. With "all", NOAA's data and the record of calm days are
-# too, and the wind model is fitted again when a new week's one is due.
+# refreshed every time, and the other files when they are due:
+# - NOAA's data, when it is six hours old
+# - the record of calm days, when the newest day is missing
+# - the wind model, when a new week's one can be fitted
+# GitHub starts scheduled runs late and skips some, so no file waits for one run.
+# With "all", NOAA's data and the calm days are refreshed even if they are not due.
 set -euo pipefail
 
 live=$1
 folder=$2
+when=--if-due
+if [[ "${3:-}" == all ]]; then when=; fi
 mkdir -p "$folder"
 
 for name in climate wind_model calm_days; do
@@ -32,22 +38,21 @@ if [[ ! "$(newest_week "$model")" > "$(newest_week assets/wind_model.json)" ]]; 
   cp assets/wind_model.json "$model"
 fi
 
-if [[ "${3:-}" == all ]]; then
-  python3 tool/build_climate.py "$folder/climate.json" ||
-    echo "::warning::NOAA's data could not be refreshed."
+python3 tool/build_climate.py "$folder/climate.json" $when ||
+  echo "::warning::NOAA's data could not be refreshed."
 
-  python3 tool/build_calm_days.py "$folder/calm_days.json" ||
-    echo "::warning::The record of calm days could not be refreshed."
+python3 tool/build_calm_days.py "$folder/calm_days.json" $when ||
+  echo "::warning::The record of calm days could not be refreshed."
 
-  # A week's model can be fitted from the Saturday before it.
-  due=$(python3 -c 'from datetime import *
-day = datetime.now(timezone.utc).date() + timedelta(2)
+# A week's model needs all of the Friday before it, which is in by 03:00 on the
+# Saturday. That is 45 hours before the week starts.
+due=$(python3 -c 'from datetime import *
+day = (datetime.now(timezone.utc) + timedelta(hours=45)).date()
 print(day - timedelta(day.weekday()))')
-  if [[ "$(newest_week "$model")" < "$due" ]]; then
-    if python3 research/wind_forecast.py; then
-      cp assets/wind_model.json "$model"
-    else
-      echo "::warning::The wind model could not be fitted again."
-    fi
+if [[ "$(newest_week "$model")" < "$due" ]]; then
+  if python3 research/wind_forecast.py; then
+    cp assets/wind_model.json "$model"
+  else
+    echo "::warning::The wind model could not be fitted again."
   fi
 fi

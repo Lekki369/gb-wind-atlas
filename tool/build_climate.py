@@ -1,14 +1,15 @@
 """Turn NOAA's El Niño and NAO text files into one JSON file for the app.
 
 NOAA's server does not allow browser calls, so a scheduled job runs this.
-Usage: python3 tool/build_climate.py [output.json]
+Usage: python3 tool/build_climate.py [output.json] [--if-due]
+With --if-due, it does nothing when the output is less than six hours old.
 """
 
+import argparse
 import json
 import re
-import sys
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 CPC = "https://www.cpc.ncep.noaa.gov"
@@ -19,6 +20,8 @@ SOURCES = {
     "nao_monthly": f"{CPC}/products/precip/CWlink/pna/norm.nao.monthly.b5001.current.ascii",
     "nao_daily": "https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.nao.cdas.z500.19500101_current.csv",
 }
+# NOAA changes each file once a day at most, at different times.
+FRESH_FOR = timedelta(hours=6)
 SEASONS = "DJF JFM FMA MAM AMJ MJJ JJA JAS ASO SON OND NDJ".split()
 EVENTS = (1982, 1997, 2015, 2026)
 EVENT_LENGTH = 17  # DJF of the first year to AMJ of the next
@@ -112,8 +115,25 @@ def build(today):
     return data
 
 
+def is_due(file, now):
+    """Whether the file is old, or cannot be read."""
+    try:
+        made = datetime.fromisoformat(json.loads(file.read_text())["generated"])
+        return now - made >= FRESH_FOR
+    except Exception:  # Whatever is wrong with the file, making it again fixes it.
+        return True
+
+
 if __name__ == "__main__":
-    target = Path(sys.argv[1] if len(sys.argv) > 1 else "assets/climate.json")
-    result = build(datetime.now(timezone.utc).date())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path, nargs="?", default="assets/climate.json")
+    parser.add_argument("--if-due", action="store_true")
+    options = parser.parse_args()
+    target, now = options.output, datetime.now(timezone.utc)
+    if options.if_due and not is_due(target, now):
+        print(target, "is new enough")
+        raise SystemExit
+
+    result = build(now.date())
     target.write_text(json.dumps(result, separators=(",", ":")) + "\n")
     print(target, "weekly to", result["weekly"][-1], "NAO to", result["nao"]["daily"][-1])

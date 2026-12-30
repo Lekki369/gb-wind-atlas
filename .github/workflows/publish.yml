@@ -4,11 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every hour: a copy of the newest readings, for when a source is down.
+    # GitHub starts these late and skips some, so every run refreshes whatever is
+    # due.
     - cron: '50 * * * *'
-    # Every day: NOAA's data and the calm days too, and a new wind model when one
-    # is due.
-    - cron: '20 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -65,7 +63,7 @@ jobs:
         env:
           SITE: ${{ steps.pages.outputs.base_url }}
           BACKUP_TOOL: build/backup
-          SCOPE: ${{ github.event.schedule != '50 * * * *' && 'all' || '' }}
+          SCOPE: ${{ github.event_name != 'schedule' && 'all' || '' }}
         run: |
           cp -r build/web site
           tool/refresh_data.sh "$SITE/data" site/data $SCOPE

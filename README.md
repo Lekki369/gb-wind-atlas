@@ -58,12 +58,20 @@ Pages. GitHub's free plan only does this for a public repository.
 
 | The job runs | What it does |
 | --- | --- |
-| After a push to `main` | Tests and builds the app, then does what the daily run does |
-| Every hour | Publishes a new backup of the newest readings |
-| Every day at 14:20 UTC | Refreshes NOAA's data and the calm days too, and fits a new wind model when a new week's one is due |
+| After a push to `main` | Tests and builds the app, then does the hourly work. NOAA's data and the calm days are always refreshed |
+| Every hour | Publishes a new backup of the newest readings, and refreshes whatever else is due |
 
-Hourly and daily runs reuse the tested build. If a source is down, its last good
-file stays, and if a run fails, the last site stays up.
+GitHub starts scheduled runs late and skips some. So every run checks what is due,
+and no file waits for one particular run:
+
+| Data | Due when |
+| --- | --- |
+| NOAA's data | It is six hours old |
+| The calm days | Yesterday is missing, from 03:00 UTC |
+| The wind model | The next week has none, from 03:00 UTC on Saturday |
+
+Scheduled runs reuse the tested build. If a source is down, its last good file
+stays and the next run tries again. If a run fails, the last site stays up.
 
 GitHub pauses scheduled jobs after 60 days without a change to the repository, and
 sends an email first. The site keeps working from the live sources, but its backup,

@@ -56,9 +56,9 @@ class CalmNotes extends StatelessWidget {
       ),
       const Note(
         'The newest days',
-        'A new day is added every afternoon. The best record of past weather is '
-            'about six days late. Until it is in, the newest days use a weather '
-            'forecast model, so they can change a little.',
+        'Each day’s numbers are added the next day. The best record of past '
+            'weather is about six days late. Until it is in, the newest days use '
+            'a weather forecast model, so they can change a little.',
       ),
     ]);
   }

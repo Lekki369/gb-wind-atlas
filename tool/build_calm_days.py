@@ -9,16 +9,16 @@ Power: the National Energy System Operator (NESO), historic generation mix.
 Weather: ERA5, through Open-Meteo. It comes five or six days late, so the newest
 days use ECMWF's IFS model until then.
 
-Usage: python3 tool/build_calm_days.py [output.json]
+Usage: python3 tool/build_calm_days.py [output.json] [--if-due]
 It takes assets/calm_days.json, adds the days since then, and writes it to the
-output or back to where it was. A scheduled job runs this every day.
-research/calm_days.py builds the whole record again.
+output or back to where it was. With --if-due, it does nothing when the output
+already has the newest day. research/calm_days.py builds the whole record again.
 """
 
+import argparse
 import gzip
 import json
 import math
-import sys
 import time
 import urllib.parse
 import urllib.request
@@ -39,6 +39,8 @@ PAGE = 32000
 NESO_PAUSE = 31
 # It also corrects its newest days a little, so the last ones are read again.
 CORRECTED = timedelta(35)
+# It has all of a day about two hours after the day ends. This leaves an hour spare.
+NESO_DELAY = timedelta(hours=3)
 # Longer than ERA5 has ever needed.
 ERA5_DELAY = timedelta(15)
 
@@ -293,10 +295,38 @@ def update(record, today):
     record["settled"] = settled.isoformat()
 
 
+def newest_day(now):
+    """The newest day that should be in the record."""
+    return (now - NESO_DELAY).date() - timedelta(1)
+
+
+def has_day(record, day):
+    """Whether the record has a day's power and its weather."""
+    columns = [*(record["days"][name] for name in NUMBERS), record["days"]["weather"].split()]
+    index = (day - date.fromisoformat(record["first"])).days
+    return all(index < len(column) and column[index] not in (None, "-") for column in columns)
+
+
+def is_due(file, now):
+    """Whether the file lacks the newest day, or cannot be read."""
+    try:
+        return not has_day(json.loads(file.read_text()), newest_day(now))
+    except Exception:  # Whatever is wrong with the file, making it again fixes it.
+        return True
+
+
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else RECORD
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path, nargs="?", default=RECORD)
+    parser.add_argument("--if-due", action="store_true")
+    options = parser.parse_args()
+    target, now = options.output, datetime.now(timezone.utc)
+    if options.if_due and not is_due(target, now):
+        print(target, "already has", newest_day(now))
+        raise SystemExit
+
     record = json.loads(RECORD.read_text())
-    update(record, datetime.now(timezone.utc).date())
+    update(record, now.date())
     target.write_text(json.dumps(record, separators=(",", ":")) + "\n")
     newest = {name: record["days"][name][-1] for name in NUMBERS}
     print(target, "has", len(record["days"]["wind"]), "days. The newest:", newest)
